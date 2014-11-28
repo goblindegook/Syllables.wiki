@@ -1,5 +1,3 @@
-# Syllables: Caching
-
 ## Fragment caching
 
 Fragment caching stores and reuses previously rendered HTML snippets that are expensive to generate.  Simply wrap the example structure below around your existing code to cache its output to speed things up a bit.
