@@ -1,4 +1,8 @@
-# Documentation
+## Documentation
+
+* [[Installation]]
+
+### Usage
 
 * [[Caching]]
 * [[Templates]]
