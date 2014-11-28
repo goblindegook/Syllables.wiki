@@ -4,7 +4,7 @@ Fragment caching stores and reuses previously rendered HTML snippets that are ex
 
 ### Usage
 
-```
+```php
 $fragment = new \Syllables\Cache\Fragment( 'unique-key', 3600 );
 
 if ( ! $fragment->output() ) {
