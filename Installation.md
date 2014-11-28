@@ -1,4 +1,4 @@
-## In your projects using Composer
+### In your projects using Composer
 
 TODO
 
