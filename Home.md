@@ -5,4 +5,5 @@
 ### Usage
 
 * [[Caching]]
+* [[Exceptions]]
 * [[Templates]]
