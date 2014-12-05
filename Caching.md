@@ -4,14 +4,40 @@ Fragment caching stores and reuses previously rendered HTML snippets that are ex
 
 ### Usage
 
+#### Cache an object method call
+
+The `cache()` method will cache the output of any `callable` object you pass it. For example, here's how to cache the output of an object instance method:
+
 ```php
 $fragment = new \Syllables\Cache\Fragment( 'unique-key', 3600 );
 
-if ( ! $fragment->output() ) {
+$fragment->cache( array( $object, 'method' ) );
+```
+
+#### Cache a closure
+
+Starting in version 5.3, PHP also handles closures. Being `callable` objects, they're fully supported by the `cache()` method:
+
+```php
+$fragment = new \Syllables\Cache\Fragment( 'unique-key', 3600 );
+
+$fragment->cache( function () {
     // Your code goes here. It should output a result, otherwise
     // nothing will be cached.
+} );
+```
 
-    // IMPORTANT! DO NOT FORGET THIS:
-    $fragment->store();
-}
+#### Cache a closure with variables from the parent scope
+
+You can access variables from the parent scope by declaring them via the `use` keyword:
+
+```php
+$fragment = new \Syllables\Cache\Fragment( 'unique-key', 3600 );
+
+$variable = '';
+
+$fragment->cache( function () use ( &$variable ) {
+    // Your code that references $variable goes here. It should
+    // output a result, otherwise nothing will be cached.
+} );
 ```
