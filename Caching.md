@@ -6,10 +6,13 @@ Fragment caching stores and reuses previously rendered HTML snippets that are ex
 
 #### Cache an object method call
 
-The `cache()` method will cache the output of any `callable` object you pass it. For example, here's how to cache the output of an object instance method:
+The `cache()` method will cache the output of any `callable` object you pass it.  For example, here's how to cache the output of an object instance method:
 
 ```php
 $fragment = new \Syllables\Cache\Fragment( 'unique-key', 3600 );
+
+// The method $object->method() should output a result, otherwise
+// nothing will be cached.
 
 $fragment->cache( array( $object, 'method' ) );
 ```
