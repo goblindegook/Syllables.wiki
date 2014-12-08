@@ -2,7 +2,7 @@
 
 Lets you override a theme template for a taxonomy by attempting to load one of the following files in the specified directory:
 
-* `taxonomy-{{taxonomy}}-{{term}}.php`
+* `taxonomy-{{taxonomy}}-{{term slug}}.php`
 * `taxonomy-{{taxonomy}}.php`
 
 ### Usage
@@ -35,6 +35,7 @@ $loader->run();
 
 Lets you override a theme template for a single post by attempting to load the following file in the specified directory:
 
+* `single-{{post type}}-{{post slug}}.php`
 * `single-{{post type}}.php`
 
 ### Usage
