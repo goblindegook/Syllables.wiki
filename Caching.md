@@ -44,3 +44,14 @@ $fragment->cache( function () use ( &$variable ) {
     // output a result, otherwise nothing will be cached.
 } );
 ```
+
+#### Flush the fragment cache
+
+The `flush()` method will clear the cache for a particular key.
+
+```php
+use Syllables\Cache\Fragment;
+
+$fragment = new Fragment( 'unique-key' );
+$fragment->flush();
+```
