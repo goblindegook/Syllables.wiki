@@ -9,7 +9,7 @@ Lets you override a theme template for a taxonomy by attempting to load one of t
 
 ```php
 $base_path  = plugin_dir_path( __FILE__ ) . 'templates';
-$taxonomies = array( '__taxonomy__' );
+$taxonomies = array( '{{taxonomy}}', '{{another taxonomy}}' );
 
 $loader = new \Syllables\Template\Loader\Taxonomy( $base_path, $taxonomies );
 $loader->run();
@@ -25,7 +25,7 @@ Lets you override a theme template for a post type archive by attempting to load
 
 ```php
 $base_path  = plugin_dir_path( __FILE__ ) . 'templates';
-$post_types = array( '__post-type__' );
+$post_types = array( '{{post type}}', '{{another post type}}' );
 
 $loader = new \Syllables\Template\Loader\Post_Type_Archive( $base_path, $post_types );
 $loader->run();
@@ -42,7 +42,7 @@ Lets you override a theme template for a single post by attempting to load the f
 
 ```php
 $base_path  = plugin_dir_path( __FILE__ ) . 'templates';
-$post_types = array( '__post-type__' );
+$post_types = array( '{{post type}}', '{{another post type}}' );
 
 $loader = new \Syllables\Template\Loader\Single( $base_path, $post_types );
 $loader->run();
