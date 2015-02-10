@@ -1,5 +1,3 @@
-## Shortcodes
-
 The `Shortcode` wrapper class was created so we could have a convenient way to filter a shortcode's output.
 
 The `add()` and `remove()` methods serve as wrappers to the `\add_shortcode()` and `remove_shortcode()` functions to handle shortcode registration. `add()` does some additional checking so you don't accidentally overwrite an existing shortcode (it throws an `\Exception` if the tag name is already in use).
