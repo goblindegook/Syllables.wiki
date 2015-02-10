@@ -1,0 +1,31 @@
+## Shortcodes
+
+The `Shortcode` wrapper class was created so we could have a convenient way to filter a shortcode's output.
+
+The `add()` and `remove()` methods serve as wrappers to the `\add_shortcode()` and `remove_shortcode()` functions to handle shortcode registration. `add()` does some additional checking so you don't accidentally overwrite an existing shortcode (it throws an `\Exception` if the tag name is already in use).
+
+### Usage
+
+#### Filtering a shortcode's output
+
+As of this writing, WordPress does not allow you to filter the output of a single shortcode in a convenient manner.  You could hook a filter function to `the_content`, but it wouldn't be easy to tell a shortcode's output from the rest of the post's content.
+
+When using this class and its methods to register a shortcode, your callback is not hooked directly. Instead, we're hooking the `render()` method to invoke your callback and then apply the `syllables/shortcode/render` filter on its output.
+
+This becomes especially useful when filtering the output of existing shortcodes. For example:
+
+```php
+// Re-register the `[gallery]` shortcode using our wrapper:
+$gallery_shortcode = new \Syllables\Shortcode( 'gallery', '\gallery_shortcode' );
+$gallery_shortcode->replace();
+
+/**
+ * Remove HTML breaks from the default `[gallery]` shortcode.
+ */
+\add_filter( 'syllables/shortcode/render', function ( $content, $atts, $tag ) {
+    if ( $tag === 'gallery' ) {
+        $content = \preg_replace( '/<br([^>]+)>/mi', '', $content );
+    }
+    return $content;
+} );
+```
