@@ -6,4 +6,5 @@
 
 * [[Caching]]
 * [[Exceptions]]
+* [[Shortcodes]]
 * [[Templates]]
