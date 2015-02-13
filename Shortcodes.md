@@ -48,11 +48,11 @@ class Custom_Shortcode extends \Syllables\Shortcode {
 	 * @return string          The rendered shortcode.
 	 */
 	public function render( $atts, $content = null ) {
-		// Your code.
-		return $rendered_content;
+		// Your code, which should return the rendered content.
 	}
 }
 
+// Create and hook the `[custom]` (or `[custom][/custom]`) shortcode:
 $custom_shortcode = new Custom_Shortcode( 'custom' );
 $custom_shortcode->add();
 ```
