@@ -27,3 +27,32 @@ $gallery_shortcode->replace();
     return $content;
 } );
 ```
+
+#### Custom shortcode subclass
+
+`Shortcode` can be used as a base class for implementing custom shortcodes by overriding the `render()` method. If you do this, you should not pass a callback to the constructor since it will be ignored anyway.
+
+**NB:** Overriding the `render()` method will cause the `syllables/shortcode/render` filter to not be applied. Be sure to include it (or call `super::render()`) if you intend to keep it.
+
+```php
+/**
+ * Custom shortcode class.
+ */
+class Custom_Shortcode extends \Syllables\Shortcode {
+
+	/**
+	 * Custom shortcode implementation.
+	 *
+	 * @param  array  $atts    The shortcode's attributes.
+	 * @param  string $content Content enclosed in shortcode.
+	 * @return string          The rendered shortcode.
+	 */
+	public function render( $atts, $content = null ) {
+		// Your code.
+		return $rendered_content;
+	}
+}
+
+$custom_shortcode = new Custom_Shortcode( 'custom' );
+$custom_shortcode->add();
+```
