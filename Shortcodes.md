@@ -44,10 +44,11 @@ class Custom_Shortcode extends \Syllables\Shortcode {
 	 * Custom shortcode implementation.
 	 *
 	 * @param  array  $atts    The shortcode's attributes.
-	 * @param  string $content Content enclosed in shortcode.
+	 * @param  string $content (Optional) Content enclosed in shortcode.
+	 * @param  string $tag     (Optional) Shortcode tag being rendered.
 	 * @return string          The rendered shortcode.
 	 */
-	public function render( $atts, $content = null ) {
+	public function render( $atts, $content = null, $tag = null ) {
 		// Your code, which should return the rendered content.
 	}
 }
