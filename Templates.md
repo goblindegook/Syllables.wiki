@@ -12,7 +12,7 @@ $base_path  = plugin_dir_path( __FILE__ ) . 'templates';
 $taxonomies = array( '{{taxonomy}}', '{{another taxonomy}}' );
 
 $loader = new \Syllables\Template\Loader\Taxonomy( $base_path, $taxonomies );
-$loader->run();
+$loader->ready();
 ```
 
 ## Post Type Archive Templates
@@ -28,7 +28,7 @@ $base_path  = plugin_dir_path( __FILE__ ) . 'templates';
 $post_types = array( '{{post type}}', '{{another post type}}' );
 
 $loader = new \Syllables\Template\Loader\Post_Type_Archive( $base_path, $post_types );
-$loader->run();
+$loader->ready();
 ```
 
 ## Single Post Templates
@@ -45,5 +45,5 @@ $base_path  = plugin_dir_path( __FILE__ ) . 'templates';
 $post_types = array( '{{post type}}', '{{another post type}}' );
 
 $loader = new \Syllables\Template\Loader\Single( $base_path, $post_types );
-$loader->run();
+$loader->ready();
 ```
