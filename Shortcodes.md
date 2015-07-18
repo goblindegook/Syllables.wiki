@@ -8,7 +8,7 @@ The `add()` and `remove()` methods serve as wrappers to the `\add_shortcode()` a
 
 As of this writing, WordPress does not allow you to filter the output of a single shortcode in a convenient manner.  You could hook a filter function to `the_content`, but it wouldn't be easy to tell a shortcode's output from the rest of the post's content.
 
-When using this class and its methods to register a shortcode, your callback is not hooked directly. Instead, we're hooking the `render()` method to invoke your callback and then apply the `syllables/shortcode/render` filter on its output.
+When using this class and its methods to register a shortcode, your callback is not hooked directly. Instead, we're hooking the `output()` method to invoke your callback and then apply the `syllables/shortcode/output` filter on its output.
 
 This becomes especially useful when filtering the output of existing shortcodes. For example:
 
@@ -20,19 +20,17 @@ $gallery_shortcode->replace();
 /**
  * Remove HTML breaks from the default `[gallery]` shortcode.
  */
-\add_filter( 'syllables/shortcode/render', function ( $content, $atts, $tag ) {
+\add_filter( 'syllables/shortcode/output', function ( $output, $atts, $content, $tag ) {
     if ( $tag === 'gallery' ) {
-        $content = \preg_replace( '/<br([^>]+)>/mi', '', $content );
+        $content = \preg_replace( '/<br([^>]+)>/mi', '', $output );
     }
-    return $content;
+    return $output;
 } );
 ```
 
 #### Custom shortcode subclass
 
 `Shortcode` can be used as a base class for implementing custom shortcodes by overriding the `render()` method. If you do this, you should not pass a callback to the constructor since it will be ignored anyway.
-
-**NB:** Overriding the `render()` method will cause the `syllables/shortcode/render` filter to not be applied. Be sure to include it (or call `super::render()`) if you intend to keep it.
 
 ```php
 /**
@@ -57,3 +55,7 @@ class Custom_Shortcode extends \Syllables\Shortcode {
 $custom_shortcode = new Custom_Shortcode( 'custom' );
 $custom_shortcode->add();
 ```
+
+### Deprecation Notice
+
+* The `syllables/shortcode/render` filter triggered by the `render()` method is deprecated. You are encouraged to use the `syllables/shortcode/output` filter instead, which is always triggered before outputting the shortcode.
