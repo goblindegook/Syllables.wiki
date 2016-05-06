@@ -50,8 +50,6 @@ $fragment->cache( function () use ( &$variable ) {
 The `flush()` method will clear the cache for a particular key.
 
 ```php
-use Syllables\Cache\Fragment;
-
-$fragment = new Fragment( 'unique-key' );
+$fragment = new \Syllables\Cache\Fragment( 'unique-key' );
 $fragment->flush();
 ```
